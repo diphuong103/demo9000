@@ -1,0 +1,16 @@
+# Ghi lại version đang dùng trên máy dev (kế thừa từ site-packages global qua
+# --system-site-packages, không phải danh sách cần pip install từ đầu).
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+faster-whisper==1.2.1
+transformers==4.56.2
+numpy==2.3.2
+pandas==2.3.3
+pyannote-audio==4.0.7
+deep-translator==1.11.4
+edge-tts==7.2.8
+pydub==0.25.1
+demucs==4.1.0
+pytest==9.0.3
+# whisperx cài editable, trỏ D:\Project_x\demo3001\whisperx (xem README.md)

@@ -1,0 +1,32 @@
+{
+  "stt": {
+    "engine": "whisperx",
+    "model_size": "medium",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": null,
+    "diarize": true,
+    "min_speakers": null,
+    "max_speakers": null
+  },
+  "translate": {
+    "engine": "google",
+    "target_lang": "vi",
+    "source_lang": "auto"
+  },
+  "tts": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+0%",
+    "voice_map": {},
+    "fit_to_duration": true,
+    "max_tempo": 1.5
+  },
+  "bgm_split": {
+    "engine": "demucs",
+    "model_name": "htdemucs",
+    "device": "cpu"
+  },
+  "paths": { "model_cache": null },
+  "api_keys": { "huggingface": "" }
+}
