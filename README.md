@@ -33,6 +33,13 @@ Cách nhanh nhất — chạy toàn bộ pipeline trong 1 lệnh:
 python cli.py dub path\to\video.mp4 --out final.mp4 --to vi --srt-out out_vi.srt
 ```
 
+Hoặc dùng giao diện web (Gradio):
+```powershell
+.\.venv\Scripts\Activate.ps1
+python ui.py
+```
+Mở `http://127.0.0.1:7860` — upload video, chọn ngôn ngữ đích, bật/tắt diarize, bấm "Lồng tiếng". Video + phụ đề kết quả lưu vào `outputs/` (đồng thời hiện trực tiếp trên trang để xem/tải), có log tiến trình theo từng giai đoạn.
+
 Hoặc chạy từng bước riêng (để kiểm tra/chỉnh sửa giữa chừng, ví dụ sửa tay phụ đề dịch trước khi TTS):
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -64,6 +71,7 @@ python -m pytest -m slow         # test chậm/thật, gọi whisperx/demucs/edg
 
 ## Ghi chú
 
+- `ui.py` dùng `gradio` (đã cài sẵn global) — giao diện gọi thẳng `core.pipeline.run_full_dub()`, dùng chung logic/cấu hình với CLI (`config/settings.json`), không lặp lại code. Output mỗi lần chạy lưu vào `outputs/<tên-video>_<timestamp>.mp4` + `.srt` (thư mục này git-ignore, tự tích luỹ theo thời gian — dọn tay khi cần).
 - Có audio track nhưng không phát hiện tiếng nói nào (video toàn nhạc/im lặng) → `dub` copy nguyên video gốc sang output, không lỗi. Video hoàn toàn không có audio track → báo lỗi rõ ràng ngay từ đầu (preflight check), không chạy phí thời gian.
 - `dub` gộp cả 5 bước, dùng file audio trung gian trong thư mục tạm (tự xoá sau khi xong) — chỉ giữ lại video cuối (và `.srt` nếu truyền `--srt-out`).
 - `translate` dùng `deep-translator` (`GoogleTranslator`, miễn phí, không cần API key) — mỗi dòng phụ đề là 1 HTTP request riêng. Với phụ đề dài (hàng trăm dòng) sẽ mất một lúc và có thể bị Google chặn tạm (`TooManyRequests`) — CLI tự retry nhẹ. Endpoint miễn phí này đôi khi **âm thầm không dịch** (trả nguyên văn gốc, không báo lỗi) — nếu văn bản đủ dài mà kết quả giống hệt bản gốc, CLI tự phát hiện và thử lại (tối đa 4 lần); nếu vẫn không dịch được thì giữ nguyên bản gốc và báo qua progress log, không crash.

@@ -13,4 +13,5 @@ edge-tts==7.2.8
 pydub==0.25.1
 demucs==4.1.0
 pytest==9.0.3
+gradio==6.22.0
 # whisperx cài editable, trỏ D:\Project_x\demo3001\whisperx (xem README.md)
